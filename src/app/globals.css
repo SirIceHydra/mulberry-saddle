@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Brand: sampled from the Mulberry Saddle mark (#441C34) ───────────── */
+  --color-plum-50: #faf2f6;
+  --color-plum-100: #f0dee7;
+  --color-plum-200: #dfc0cf;
+  --color-plum-300: #c08fa6;
+  --color-plum-400: #9e5c7c;
+  --color-plum-500: #7a3a5d;
+  --color-plum-600: #5c2646;
+  --color-plum-700: #441c34;
+  --color-plum-800: #38162b;
+  --color-plum-900: #2c1122;
+  --color-plum-950: #1b0912;
+
+  /* ── Warm neutrals ────────────────────────────────────────────────────── */
+  --color-cream: #fdfbf7;
+  --color-parchment: #f6f2ea;
+  --color-sand: #e7dfd1;
+  --color-stone: #a79c8c;
+  --color-bark: #4b4038;
+  --color-ink: #171214;
+
+  /* ── Accents ──────────────────────────────────────────────────────────── */
+  --color-brass-200: #e7d6ae;
+  --color-brass-400: #cba968;
+  --color-brass-500: #b9924f;
+  --color-brass-600: #9a7b3f;
+  --color-paddock: #4e5a46;
+
+  --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
+  --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-ken-burns: ken-burns 24s ease-out both;
+  --animate-fade-up: fade-up 0.9s var(--ease-luxe) both;
+
+  @keyframes marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+  @keyframes ken-burns {
+    from { transform: scale(1.12) translate3d(0, 1.5%, 0); }
+    to { transform: scale(1) translate3d(0, 0, 0); }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translate3d(0, 24px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --header-height: 5.25rem;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Lenis drives scrolling; native smooth-scroll would fight it. */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--color-plum-700);
+    color: var(--color-cream);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-500);
+    outline-offset: 3px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Thin rule with a diamond in the middle — echoes the logo lockup. */
+@utility rule-diamond {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1 1 0%;
+    height: 1px;
+    background-color: currentColor;
+    opacity: 0.35;
+  }
+}
+
+@layer components {
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.5s var(--ease-luxe);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  /* Split-text primitives — the JS only toggles a class on the wrapper. */
+  .split-mask {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: bottom;
+    padding-bottom: 0.12em;
+    margin-bottom: -0.12em;
+  }
+  .split-word {
+    display: inline-block;
+    will-change: transform;
+    transform: translate3d(0, 115%, 0);
+  }
+  .split-ready .split-word {
+    transform: translate3d(0, 0, 0);
+    transition: transform 1.15s var(--ease-luxe);
+  }
+
+  /* Scroll reveals start hidden; GSAP takes over on mount. */
+  .reveal-init,
+  .reveal-stagger > * {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .split-word {
+    transform: none !important;
+  }
+}
